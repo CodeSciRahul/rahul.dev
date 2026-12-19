@@ -44,7 +44,7 @@ export function Header() {
               </span>
             </div>
             <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-medium tracking-normal mt-0.5">
-              Independent Developer
+              Software Developer
             </span>
           </div>
         </Link>
