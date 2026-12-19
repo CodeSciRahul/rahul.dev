@@ -387,7 +387,7 @@ export default async function ServiceDetailPage({
                   leftIcon={<Calendar className="w-4 h-4 text-sky-500" />}
                   className="w-full"
                 >
-                  Book 15-Min Intro on Cal.com
+                  Book 15-Min Intro on Google Calendar
                 </Button>
               </div>
 

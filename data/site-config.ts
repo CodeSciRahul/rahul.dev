@@ -1,3 +1,12 @@
+const googleCalendarBookingParams = new URLSearchParams({
+  action: 'TEMPLATE',
+  text: '15-Min Discovery Call with Rahul Kumar',
+  details:
+    '15-minute intro video call to discuss your project requirements, technical feasibility, architecture, and timelines.\n\nContact: rahulkumarkudra2004@gmail.com\nPortfolio: https://rahulkumar.dev',
+  location: 'Google Meet',
+  add: 'rahulkumarkudra2004@gmail.com',
+});
+
 export const siteConfig = {
   name: 'Rahul Kumar',
   title: 'Full-Stack Developer & Cross-Platform Mobile Engineer',
@@ -20,7 +29,9 @@ export const siteConfig = {
     linkedin: 'https://linkedin.com/in/rahul-kumar-375781259',
     email: 'mailto:rahulkumarkudra2004@gmail.com',
     whatsapp: 'https://wa.me/918252985116',
-    calendarBooking: 'https://cal.com/rahulkumar/discovery-call',
+    calendarBooking:
+      process.env.NEXT_PUBLIC_CALENDAR_BOOKING_URL ||
+      `https://calendar.google.com/calendar/render?${googleCalendarBookingParams.toString()}`,
   },
   metrics: [
     { value: '25+', label: 'Production REST APIs Built', key: 'apis' },

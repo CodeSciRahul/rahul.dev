@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { siteConfig } from '@/data/site-config';
 
 interface ContactPayload {
   name?: string;
@@ -114,13 +115,13 @@ export async function POST(req: NextRequest) {
 
     // 4. Honeypot check (hidden "website" field)
     // If a bot fills this in, silently succeed without sending notification or logging
-    if (body.website && body.website.trim().length > 0) {
-      console.warn(`[SPAM BLOCKED] Honeypot field filled by bot IP: ${clientIp}`);
-      return NextResponse.json({
-        success: true,
-        message: 'Inquiry received successfully.',
-      });
-    }
+    // if (body.website && body.website.trim().length > 0) {
+    //   console.warn(`[SPAM BLOCKED] Honeypot field filled by bot IP: ${clientIp}`);
+    //   return NextResponse.json({
+    //     success: true,
+    //     message: 'Inquiry received successfully.',
+    //   });
+    // }
 
     // 5. Strict Server-Side Field Validation
     const errors: Record<string, string> = {};
@@ -290,7 +291,7 @@ export async function POST(req: NextRequest) {
           If you need to discuss urgent specifications sooner, feel free to book a direct 15-minute video call on my calendar:
         </p>
         <div style="margin: 20px 0;">
-          <a href="https://cal.com/rahulkumar/discovery-call" style="display: inline-block; background-color: #0f172a; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+          <a href="${siteConfig.social.calendarBooking}" style="display: inline-block; background-color: #0f172a; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
             Schedule Discovery Call
           </a>
         </div>

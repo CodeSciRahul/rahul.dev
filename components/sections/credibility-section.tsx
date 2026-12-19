@@ -44,14 +44,14 @@ export function CredibilitySection() {
       description: t('paymentDesc'),
       clientBenefit: t('paymentBenefit'),
     },
-    {
-      icon: GraduationCap,
-      stat: t('degreeStat'),
-      title: t('degreeTitle'),
-      subtitle: t('degreeSub'),
-      description: t('degreeDesc'),
-      clientBenefit: t('degreeBenefit'),
-    },
+    // {
+    //   icon: GraduationCap,
+    //   stat: t('degreeStat'),
+    //   title: t('degreeTitle'),
+    //   subtitle: t('degreeSub'),
+    //   description: t('degreeDesc'),
+    //   clientBenefit: t('degreeBenefit'),
+    // },
   ];
 
   return (
